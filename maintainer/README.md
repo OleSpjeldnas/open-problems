@@ -46,6 +46,11 @@ How QMBL turns a pull request into a listed entry. Contributors do not need any 
    changes `results/`, which starts `.github/workflows/readme.yml`. An entry that does not verify is
    listed with the problems from `entry.json` as its flags (2026-10-12): it takes no
    record mark and does not count in its system's score. The problems also go into the review.
+   After a second measurement (step 4),
+
+       node maintainer/add_second.mjs <entry folder> work/<entry>/entry.json [--measured YYYY-MM-DD]
+
+   adds it to the result as `second_measurement`, with `claim_ready`; it changes no listing.
 6. **Records.** An entry below the target by more than 2 sigma combined is marked as a new record
    on the page. Before saying so anywhere else, re-check the papers citing the instance for a newer
    published energy, as for any record in QMBL.
