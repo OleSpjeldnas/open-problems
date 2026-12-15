@@ -24,7 +24,10 @@ How QMBL turns a pull request into a listed entry. Contributors do not need any 
 4. **Decide.** `work/<entry>/entry.json` says `verified: true` only if both measurements qualify
    (every gate passes or warns, the verifier's `DESIGN.md`) and agree within 2.5 sigma, and the energy is
    not below an exact one. Below a projected or extrapolated energy is allowed, but the entry lists
-   those references; a second measurement with a different sampler comes before any public claim.
+   those references; a second measurement with a different sampler comes before any public claim:
+   `SECOND_TO=work/<entry>/score_<seed>.json maintainer/remeasure.sh ...` runs one measurement with
+   the verifier's second sampler and local-energy code (`score --second`, v1.12) and combines it with
+   that earlier one; `entry.json` then says `claim_ready: true`.
    The listed energy is the entrant's own, as on every QMBL row (2026-12-11): `publish.mjs` keeps
    QMBL's combined value as `remeasured` and flags the entry when the entrant's value lies more
    than 2.5 combined sigma below it (a value above QMBL's only costs the entrant).

@@ -21,6 +21,9 @@
 # --chunk-size: NetKet evaluates the local energies in chunks of that many samples, which bounds GPU memory
 # and leaves the energy unchanged (the 8 x 8 GCNN of 2026-12 needs about 1024 on a 40 GB card). SANDBOX=0 runs without
 # the jail (only for code the maintainers trust).
+# SECOND_TO=<score json of an earlier measurement> runs one measurement with the verifier's second sampler and
+# local-energy code (op_verify.py score --second, v1.12) and combines it with that one: the second measurement
+# that an energy below a projected or extrapolated reference needs before any public claim.
 set -euo pipefail
 entry=$1; inst=$2; work=$3; hours=${4:-4}
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -91,6 +94,7 @@ if [[ -n $ckpt_url ]]; then
 fi
 
 seeds=($(od -An -N8 -tu4 /dev/urandom))
+[[ -n ${SECOND_TO:-} ]] && seeds=("${seeds[0]}")
 py=$(command -v "${VERIFIER_PY:-python}")
 cp "$inst" "$work/instance.json"; inst=$work/instance.json      # inside the work directory, so the jail sees it
 if [[ ${SANDBOX:-1} == 1 ]]; then
@@ -109,7 +113,9 @@ for s in "${seeds[@]}"; do
     args=(--instance-file "$inst" --state "$spec" "${params[@]}" --max-hours "$hours")
     [[ -n $kernel ]] && args+=(--kernel "$kernel")
     [[ -n ${CHUNK_SIZE:-} ]] && args+=(--chunk-size "$CHUNK_SIZE")
+    [[ -n ${SECOND_TO:-} ]] && args+=(--second)
     runit "$py" "$verifier/op_verify.py" score "${args[@]}" --seed "$s" --out "$work/score_$s.json" || true
   fi
 done
-"$py" "$verifier/op_verify.py" combine --instance-file "$inst" "$work/score_${seeds[0]}.json" "$work/score_${seeds[1]}.json" --out "$work/entry.json"
+if [[ -n ${SECOND_TO:-} ]]; then pair=("$SECOND_TO" "$work/score_${seeds[0]}.json"); else pair=("$work/score_${seeds[0]}.json" "$work/score_${seeds[1]}.json"); fi
+"$py" "$verifier/op_verify.py" combine --instance-file "$inst" "${pair[@]}" --out "$work/entry.json"
