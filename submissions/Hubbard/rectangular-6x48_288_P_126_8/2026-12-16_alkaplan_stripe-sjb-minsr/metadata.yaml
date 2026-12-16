@@ -11,10 +11,10 @@ sigma_method: "autocorrelation"
 samples: 262144
 state:
   framework: "python"
-  entry_point: "state/host_state.py:build"
+  entry_point: "u8-nf126/state/host_state.py:build"
   build: null
   kernel: null
-  code_url: "https://github.com/alkaplan/qmbl-hubbard-6x48/tree/2663f45591b3382b6bfe75ab55b73134f4221d48/u8-nf126"
+  code_url: "https://github.com/alkaplan/qmbl-hubbard-6x48/tree/2663f45591b3382b6bfe75ab55b73134f4221d48"
   checkpoint_url: "https://github.com/alkaplan/qmbl-hubbard-6x48/raw/2663f45591b3382b6bfe75ab55b73134f4221d48/u8-nf126/state/run10_full.npz"
   checkpoint_sha256: "fd6db5a242b28246b5b246df795159eb0c3c14dbce10f3e4e48668ce8d5d2885"
   licence: "Apache-2.0"
