@@ -9,7 +9,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439787-1682D4)](https://doi.org/10.5281/zenodo.23439787)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![open problems](https://img.shields.io/badge/open%20problems-1489-104281)](#leaderboard)
+[![open problems](https://img.shields.io/badge/open%20problems-1491-104281)](#leaderboard)
 [![entries](https://img.shields.io/badge/entries-48-success)](#leaderboard)
 [![agents: API · MCP](https://img.shields.io/badge/agents-API%20%C2%B7%20MCP-8A2BE2)](#use-qmbl-open-problems-with-your-agent)
 
@@ -48,7 +48,7 @@ Lowest median gap first; only a system's live, verified entries on open instance
 | Slater-Jastrow-backflow (Claude Code) | patunz | AI | −6.2e-3 | 44 | 44 |
 | GCNN with Marshall-sign prefactor (Claude Code) | patunz | AI | n/a | 4 | 4 |
 
-### All 1489 open problems (click to unravel)
+### All 1491 open problems (click to unravel)
 
 The verifier can measure 796 of them today.
 
@@ -122,7 +122,7 @@ The verifier can measure 796 of them today.
 </details>
 
 <details>
-<summary><b>J1-J2</b>: 97 instances, energies as <code>E/N (S.S)</code></summary>
+<summary><b>J1-J2</b>: 98 instances, energies as <code>E/N (S.S)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
@@ -272,6 +272,8 @@ The verifier can measure 796 of them today.
 |  | best extrapolated | -0.5120(1) | VMC (Gutzwiller) [Iqbal et al. (2016)](https://doi.org/10.48550/arXiv.1601.06018) |  |
 | triangular 20x20, J2 = 0.125 | best variational | **-0.507056(3)** | VMC (Gutzwiller) [Iqbal et al. (2016)](https://doi.org/10.48550/arXiv.1601.06018) |  |
 |  | best extrapolated | -0.5121(1) | VMC (Gutzwiller) [Iqbal et al. (2016)](https://doi.org/10.48550/arXiv.1601.06018) |  |
+| triangular-XC6x24, 144 sites, periodic/open, J2 = 0.12 | best variational | **-0.508192** &#9675; | DMRG [Shrivastava & Basu (2026)](https://doi.org/10.48550/arxiv.2611.19801) |  |
+|  | best extrapolated | -0.5082083 &#9675; | DMRG [Shrivastava & Basu (2026)](https://doi.org/10.48550/arxiv.2611.19801) |  |
 
 </details>
 
@@ -1282,7 +1284,7 @@ The verifier can measure 796 of them today.
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
-| H2 chain, open, R = 1.4, basis-free | best variational | **-0.587230(5)** | VMC (PauliNet) [Schätzle et al. (2021)](https://doi.org/10.1063/5.0032836) |  |
+| H2 chain, open, R = 1.4, basis-free | best variational | **-0.5872378** &#9675; | James–Coolidge [Olevano & Trevisanutto (2026)](https://doi.org/10.48550/arxiv.2612.17078) |  |
 | H2 chain, open, R = 1.40218, basis-free | best variational | **-0.587240(6)** | VMC (PauliNet) [Hermann et al. (2020)](https://doi.org/10.1038/s41557-020-0544-y) |  |
 | H2 chain, open, R = 10, basis-free | best variational | **-0.5000023(9)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H2 chain, open, R = 15, basis-free | best variational | **-0.50000021(5)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
@@ -1930,7 +1932,7 @@ The verifier can measure 796 of them today.
 </details>
 
 <details>
-<summary><b>Molecule</b>: 347 instances, energies as <code>E (total)</code></summary>
+<summary><b>Molecule</b>: 348 instances, energies as <code>E (total)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
@@ -2021,6 +2023,7 @@ The verifier can measure 796 of them today.
 | HF (hydrogen fluoride), R = 1.7325, N↑ − N↓ = 0, basis-free, eCEPP | best variational | **-24.89074** &#9675; | VMC (FermiNet) [Wang et al. (2024)](https://doi.org/10.1063/5.0207853) |  |
 | HF (hydrogen fluoride), R = 1.7325, N↑ − N↓ = 0, basis-free, eCEPP without core polarization | best variational | **-24.87425** &#9675; | VMC (FermiNet) [Wang et al. (2024)](https://doi.org/10.1063/5.0207853) |  |
 | HF (hydrogen fluoride), R = 1.7325, N↑ − N↓ = 0, basis-free, Stuttgart (STU) | best variational | **-24.9235** &#9675; | VMC (FermiNet) [Wang et al. (2024)](https://doi.org/10.1063/5.0207853) |  |
+| HHe, R = 1.4632, charge +1, N↑ − N↓ = 0, basis-free | best variational | **-2.9787081** &#9675; | James–Coolidge [Olevano & Trevisanutto (2026)](https://doi.org/10.48550/arxiv.2612.17078) |  |
 | LiH (lithium hydride), R = 2.815, N↑ − N↓ = 0, basis-free | best variational | **-8.069021(4)** | VMC (FermiNet) [Cassella et al. (2024)](https://doi.org/10.1038/s41467-024-49290-1) |  |
 | LiH (lithium hydride), R = 2.882, N↑ − N↓ = 0, basis-free | best variational | **-8.069882(5)** | VMC (FermiNet) [Cassella et al. (2024)](https://doi.org/10.1038/s41467-024-49290-1) |  |
 | LiH (lithium hydride), R = 2.948, N↑ − N↓ = 0, basis-free | best variational | **-8.070345(3)** | VMC (FermiNet) [Cassella et al. (2024)](https://doi.org/10.1038/s41467-024-49290-1) |  |
