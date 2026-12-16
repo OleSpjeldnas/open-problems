@@ -12,8 +12,8 @@
 # Conventions: the verifier passes int8 configurations of shape (n_conf, N), entries +-1 (+1 up),
 # site i = x * ly + y. The entrant's network reads site i as row i // L, column i % L of its grid;
 # its bond lists are the same flat index pairs as the verifier's on both lattices, so the rows go in
-# unchanged. Evaluated in float64, on the GPU where there is one; the entrant's own numbers come
-# from float32.
+# unchanged. DTYPE is the precision of the network, on the GPU where there is one; the entrant's
+# own numbers come from float32.
 import pathlib
 import sys
 
@@ -22,6 +22,8 @@ import torch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from evaluate_qmbl import CircularResNetAttnNQS, log_psi_unrotated  # noqa: E402
+
+DTYPE = torch.float64
 
 # instance_id -> (lattice name in the entrant's code, L, channels); depth 6, kernel 3, attention on.
 CONFIG = {
@@ -36,19 +38,19 @@ def build(params_path, instance):
     if instance["n_sites"] != L * L or instance["boundary"] != "P":
         raise ValueError(f"{instance['instance_id']}: not the periodic {L} x {L} cluster this state was trained on")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = CircularResNetAttnNQS(L, ch=ch, depth=6, kernel=3, use_attn=True).double()
+    model = CircularResNetAttnNQS(L, ch=ch, depth=6, kernel=3, use_attn=True).to(DTYPE)
     expected = set(model.state_dict())
     with np.load(params_path, allow_pickle=False) as z:
         if set(z.files) != expected:
             raise ValueError(f"npz keys differ from the network: {sorted(set(z.files) ^ expected)}")
-        sd = {k: torch.from_numpy(np.asarray(z[k], dtype=np.float64)) for k in z.files}
+        sd = {k: torch.from_numpy(np.asarray(z[k])).to(DTYPE) for k in z.files}
     model.load_state_dict(sd, strict=True)
     model.to(device).eval()
 
     def logpsi(x):
-        s = torch.from_numpy(np.asarray(x, dtype=np.float64)).to(device)
+        s = torch.from_numpy(np.asarray(x)).to(device=device, dtype=DTYPE)
         with torch.inference_mode():
             re, im = log_psi_unrotated(model, s, lattice)
-        return (re + 1j * im).cpu().numpy().astype(np.complex128)
+        return (re.double() + 1j * im.double()).cpu().numpy().astype(np.complex128)
 
     return logpsi
