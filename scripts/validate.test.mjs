@@ -56,13 +56,15 @@ test("missing log, unknown field, wrong label, wrong instance", () => {
   assert.match(e, /unknown field "colour"/);
   assert.match(e, /"mostly ai" is not one of ai, human\+ai, human/);
 
-  const root2 = repo();
-  entry(root2, "submissions/J1J2/square_16_P_0.5/2026-10-08_example-lab_vit", TEMPLATE.replace("J1J2/square_100_P_0.5", "J1J2/square_16_P_0.5"));
-  assert.match(run(root2).errors.join("\n"), /square_16_P_0\.5 is solved: QMBL has an exact energy/);
-
   const root3 = repo();
   entry(root3, "submissions/J1J2/square_7_P_0.5/2026-10-08_example-lab_vit", TEMPLATE.replace("J1J2/square_100_P_0.5", "J1J2/square_7_P_0.5"));
   assert.match(run(root3).errors.join("\n"), /square_7_P_0\.5 is not an instance of QMBL/);
+});
+
+test("a solved instance takes entries (2026-12-16)", () => {
+  const root = repo();
+  entry(root, "submissions/J1J2/square_16_P_0.5/2026-10-08_example-lab_vit", TEMPLATE.replace("J1J2/square_100_P_0.5", "J1J2/square_16_P_0.5"));
+  assert.deepEqual(run(root).errors, []);
 });
 
 test("an instance added to QMBL after the launch list takes entries", () => {
@@ -115,6 +117,18 @@ test("state formats of the verifier", () => {
     [fw("torch", '"model.py:Net"').replace("kernel: null", 'kernel: "k.py:make"'), /kernel goes with a flax state only/]];
   for (const [meta, err] of bad) { const root = repo(); entry(root, DIR, meta); assert.match(run(root).errors.join("\n"), err); }
 });
+test("an adapter in the entry folder holds the entry point", () => {
+  const meta = (fw, ep) => TEMPLATE.replace('framework: "flax"', `framework: "${fw}"`)
+    .replace('entry_point: "model.py:build_model"', `entry_point: "${ep}"`).replace("adapter: null", 'adapter: "adapter.py"');
+  const files = { "log.txt": "E/site -0.4975(4)\n", "adapter.py": "def build(path, instance): ...\n" };
+  let root = repo(); entry(root, DIR, meta("python", "adapter.py:build"), files);
+  assert.deepEqual(run(root).errors, []);
+  root = repo(); entry(root, DIR, meta("python", "adapter.py:build"));
+  assert.match(run(root).errors.join("\n"), /state\.adapter adapter\.py is not in the entry folder/);
+  root = repo(); entry(root, DIR, meta("python", "model.py:build"), files);
+  assert.match(run(root).errors.join("\n"), /with state\.adapter, state\.entry_point is adapter\.py:NAME/);
+});
+
 test("one live entry per system and instance", () => {
   const root = repo();
   entry(root);

@@ -2,8 +2,9 @@
 //
 //   node scripts/validate.mjs            (the whole repository; CI runs this on every pull request)
 //
-// An entry must be on an open instance: one in QMBL's current data with no exact energy
-// (scripts/targets.mjs). QMBL's data comes from a checkout of its repository at QMBL_DIR,
+// An entry may be on any instance in QMBL's current data (2026-12-16); one on a solved instance,
+// with an exact energy, is listed but not scored (QMBL's scripts/open_problems.mjs).
+// QMBL's data comes from a checkout of its repository at QMBL_DIR,
 // by default ../qmbl beside this one; CI checks it out into qmbl/.
 //
 // No dependencies. metadata.yaml is read by a small parser for the plain YAML the template uses
@@ -141,7 +142,6 @@ export function validate(root, qmbl) {
     const m = entry.match(ENTRY_DIR);
     if (!m) errors.push(`${where}: the folder name must be <YYYY-MM-DD>_<team>_<method>, lower case, words joined by hyphens`);
     if (!qmbl.known.has(`${model}/${name}`)) errors.push(`${where}: ${model}/${name} is not an instance of QMBL`);
-    else if (!qmbl.open.has(`${model}/${name}`)) errors.push(`${where}: ${model}/${name} is solved: QMBL has an exact energy for it, so it takes no new entries`);
     if (!files.includes("README.md")) errors.push(`${where}: README.md is missing`);
     else {
       const readme = fs.readFileSync(at(`${where}/README.md`), "utf8").trim();
@@ -183,6 +183,14 @@ export function validate(root, qmbl) {
     if (s.licence == null && meta.date >= LICENCE_FROM)
       errors.push(`${where}/metadata.yaml: state.licence is missing: the SPDX id of the licence of the code and the checkpoint, e.g. Apache-2.0`);
     if (s.kernel != null && fw !== "flax") errors.push(`${where}/metadata.yaml: a local-energy kernel goes with a flax state only`);
+    // An adapter (2026-12-16): a Python file in the entry folder that maintainer/remeasure.sh copies
+    // into the code checkout, for code with no entry point the verifier can call. QMBL writes one
+    // where it chooses to; the entry point is in it.
+    if (s.adapter != null) {
+      if (!files.includes(s.adapter)) errors.push(`${where}: state.adapter ${s.adapter} is not in the entry folder`);
+      if (!["flax", "torch", "jax", "python"].includes(fw) || !String(s.entry_point).startsWith(`${s.adapter}:`))
+        errors.push(`${where}/metadata.yaml: with state.adapter, state.entry_point is ${s.adapter}:NAME and the framework one of flax, torch, jax, python`);
+    }
     if (meta.compute && meta.compute.gpu_hours == null && meta.compute.cpu_core_hours == null)
       errors.push(`${where}/metadata.yaml: give compute.gpu_hours or compute.cpu_core_hours`);
     const key = `${meta.system.trim().toLowerCase()}\u0000${meta.instance}`;

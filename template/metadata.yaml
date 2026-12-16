@@ -17,6 +17,7 @@ state:
   entry_point: "model.py:build_model"  # file.py:NAME; julia: file.jl; c: the built lib.so; mps: null
   build: null                      # optional shell command run in the code before measuring (c states)
   kernel: null                     # optional file.py:factory, flax states of large fermion systems only
+  adapter: null                    # optional .py file in this folder, copied next to the code before measuring
   code_url: "https://github.com/example/example-vit/tree/0123456789abcdef0123456789abcdef01234567"
   checkpoint_url: "https://zenodo.org/records/0000000/files/state.msgpack"  # parameters, or the MPS HDF5 file
   checkpoint_sha256: "0000000000000000000000000000000000000000000000000000000000000000"

@@ -2575,8 +2575,8 @@ The same tables, with search and figures, are on [qmbl.org/open-problems](https:
 
 **The problems.** Every instance in QMBL's current data with no exact energy (no exact row, flagged or not) is an open problem
 (`scripts/targets.mjs`), so the list follows QMBL: an instance added to QMBL without an exact
-energy is a problem from the day it is added, and an instance that gets an exact energy is solved
-and takes no new entries (its entries stay listed). The 153 targets of QMBL v0.4.0 (Hubbard 54,
+energy is a problem from the day it is added, and an instance that gets an exact energy is solved:
+its entries stay listed and are no longer scored. The 153 targets of QMBL v0.4.0 (Hubbard 54,
 J1-J2 67, Heisenberg 22, impurity 8, transverse-field Ising 2) are kept in `targets/v1.json`.
 
 **The best variational value** (bold) is the bar an entry is scored against: QMBL's lowest
@@ -2625,13 +2625,14 @@ simulation cells; hydrogen chains and sheets in continuous space, and in Gaussia
 
 ## How to enter
 
-1. Train a state for one target, in any framework. The [verifier](https://github.com/quantum-many-body-leaderboard/verifier) takes a function that
+1. Train a state for one QMBL instance, in any framework. The [verifier](https://github.com/quantum-many-body-leaderboard/verifier) takes a function that
    returns log psi of a configuration (flax, PyTorch, JAX, Julia, C/C++ or numpy) with its
    parameter file, or a matrix product state as an HDF5 file (written from ITensor, TeNPy or
    numpy), which it contracts exactly. An electron-gas state is a JAX or flax function of the
    electron positions in bohr (spin up first) that returns log psi or (sign, log|psi|), as fvmc's
    wave functions do. Its README has the formats and the conventions; check with
-   `op_verify.py logpsi-check` that it reproduces your own log psi.
+   `op_verify.py logpsi-check` that it reproduces your own log psi. If your code has no such
+   function yet, add a small one to it; the verifier's `adapters/` folder has examples.
 2. Measure it yourself: the energy per site as qmbl.org prints it (S.S per site for spin models,
    total / N for fermions), with its error bar if you have one.
 3. Publish the code at a fixed commit and the checkpoint (the parameter file or the MPS file), for
@@ -2646,8 +2647,11 @@ simulation cells; hydrogen chains and sheets in continuous space, and in Gaussia
    result to `results/` and merges. The entry then appears in the leaderboard above and on
    [qmbl.org/open-problems](https://qmbl.org/open-problems/).
 
-Test a pipeline on a solved instance first: every QMBL instance with an exact energy is one, and
-`op_verify.py ed-gate` scores a state on a small lattice against exact diagonalisation.
+Every QMBL instance takes entries (2026-12-16). An entry on a solved instance, one with an exact
+energy, is measured and listed the same way and becomes an unpublished row on QMBL, but it sets no
+record and does not count in its system's score. A solved instance is also the place to test a
+pipeline first: `op_verify.py ed-gate` scores a state on a small lattice against exact
+diagonalisation.
 
 ## In this repository
 
