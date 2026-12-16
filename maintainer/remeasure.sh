@@ -17,6 +17,8 @@
 # The entry's code (its build command and both measurements) runs in maintainer/jail.sh: it sees only
 # the work directory (writable), the verifier and the verifier environment (read-only), with no network,
 # none of this user's other files and no other process. Downloads happen before, outside the jail.
+# state.adapter (2026-12-16), where set, is a file in the entry folder copied into the code checkout
+# after the checkout, so that the entry point can live in it.
 # VERIFIER_PY is the verifier environment's python (default: python on PATH). CHUNK_SIZE is passed as
 # --chunk-size: NetKet evaluates the local energies in chunks of that many samples, which bounds GPU memory
 # and leaves the energy unchanged (the 8 x 8 GCNN of 2026-12 needs about 1024 on a 40 GB card). SANDBOX=0 runs without
@@ -72,7 +74,7 @@ PY
 }
 
 framework=$(field state.framework); entry_point=$(field state.entry_point); build=$(field state.build)
-kernel=$(field state.kernel); code_url=$(field state.code_url)
+kernel=$(field state.kernel); code_url=$(field state.code_url); adapter=$(field state.adapter)
 ckpt_url=$(field state.checkpoint_url); sha=$(field state.checkpoint_sha256)
 mkdir -p "$work"
 work=$(cd "$work" && pwd)
@@ -81,6 +83,7 @@ if [[ $code_url =~ ^https://github\.com/([^/]+)/([^/]+)/tree/([0-9a-f]{7,40})$ ]
   repo="https://github.com/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}.git"; commit=${BASH_REMATCH[3]}
   [[ -d $work/code/.git ]] || git clone --quiet "$repo" "$work/code"
   git -C "$work/code" checkout --quiet "$commit"
+  [[ -n $adapter ]] && cp "$entry/$adapter" "$work/code/$adapter"
 else
   echo "code_url must be https://github.com/<owner>/<repo>/tree/<commit>: $code_url" >&2; exit 2
 fi

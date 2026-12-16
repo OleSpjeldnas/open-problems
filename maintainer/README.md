@@ -21,6 +21,13 @@ How QMBL turns a pull request into a listed entry. Contributors do not need any 
    It clones the code at the stated commit, runs `state.build` if there is one, downloads the
    checkpoint, checks its SHA-256, measures the state twice (`mps-score` for an MPS file) with seeds drawn on the spot and runs `op_verify.py combine`. The instance file
    comes from a current QMBL checkout, so the energy to beat is the live one.
+
+   **Adapter** (2026-12-16). Where the code has no entry point the verifier can call, QMBL may
+   write one: a `.py` file in the entry folder named by `state.adapter`, with `state.entry_point`
+   in it. `remeasure.sh` copies it into the code checkout after the checkout. Before the
+   measurements, check it in the jail with `op_verify.py logpsi-check` against configurations
+   whose log psi comes from the submitter's own function, evaluated in float64. The review
+   (QMBL RULES.md 8.4) covers the adapter as part of the code that runs.
 4. **Decide.** `work/<entry>/entry.json` says `verified: true` only if both measurements qualify
    (every gate passes or warns, the verifier's `DESIGN.md`) and agree within 2.5 sigma, and the energy is
    not below an exact one. Below a projected or extrapolated energy is allowed, but the entry lists
