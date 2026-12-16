@@ -38,6 +38,9 @@ if (!r.measurements.some(m => m.seed === paired.seed)) {
   console.error(`${combined}: its first measurement (seed ${paired.seed}) is none of ${out}'s (seeds ${r.measurements.map(m => m.seed).join(", ")})`);
   process.exit(2);
 }
+// A repeated second measurement replaces the one before, which is kept under `earlier`.
+const before = r.second_measurement && r.second_measurement.seed !== second.seed ? r.second_measurement : null;
+const earlier = before ? [...(before.earlier ?? []), (({ earlier, ...m }) => m)(before)] : r.second_measurement?.earlier;
 r.second_measurement = {
   ...second,
   measured,
@@ -45,6 +48,7 @@ r.second_measurement = {
   agreement_sigmas: +v.agreement_sigmas.toFixed(3),
   claim_ready: Boolean(v.claim_ready),
   problems: v.problems ?? [],
+  ...(earlier?.length ? { earlier } : {}),
 };
 fs.writeFileSync(out, JSON.stringify(r, null, 1) + "\n");
 console.log(`${out}: second measurement ${second.energy_per_site} +- ${second.sigma_per_site} (seed ${second.seed}), ` +
