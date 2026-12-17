@@ -13,7 +13,10 @@
 # site i = x * ly + y. The entrant's network reads site i as row i // L, column i % L of its grid;
 # its bond lists are the same flat index pairs as the verifier's on both lattices, so the rows go in
 # unchanged. DTYPE is the precision of the network, on the GPU where there is one; the entrant's
-# own numbers come from float32.
+# own numbers come from float32. QMBL measures in float64 (2026-12-17): float32 moves the energy by less
+# than 1e-7 per site, but its rounding depends on the batch, so the verifier's local-energy check
+# (1e-7) and repeat check (1e-8) fail; float64 gives the same log psi in any batch. CHUNK bounds GPU
+# memory (the attention layer holds n_conf x 4 x N x N values) and leaves every value unchanged.
 import pathlib
 import sys
 
@@ -24,6 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from evaluate_qmbl import CircularResNetAttnNQS, log_psi_unrotated  # noqa: E402
 
 DTYPE = torch.float64
+CHUNK = 1024
 
 # instance_id -> (lattice name in the entrant's code, L, channels); depth 6, kernel 3, attention on.
 CONFIG = {
@@ -48,9 +52,12 @@ def build(params_path, instance):
     model.to(device).eval()
 
     def logpsi(x):
-        s = torch.from_numpy(np.asarray(x)).to(device=device, dtype=DTYPE)
+        s = torch.from_numpy(np.array(x)).to(device=device, dtype=DTYPE)
+        out = []
         with torch.inference_mode():
-            re, im = log_psi_unrotated(model, s, lattice)
-        return (re.double() + 1j * im.double()).cpu().numpy().astype(np.complex128)
+            for i in range(0, s.shape[0], CHUNK):
+                re, im = log_psi_unrotated(model, s[i:i + CHUNK], lattice)
+                out.append((re.double() + 1j * im.double()).cpu().numpy())
+        return np.concatenate(out).astype(np.complex128)
 
     return logpsi
