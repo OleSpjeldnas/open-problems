@@ -9,7 +9,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439787-1682D4)](https://doi.org/10.5281/zenodo.23439787)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![open problems](https://img.shields.io/badge/open%20problems-1491-104281)](#leaderboard)
+[![open problems](https://img.shields.io/badge/open%20problems-1483-104281)](#leaderboard)
 [![entries](https://img.shields.io/badge/entries-48-success)](#leaderboard)
 [![agents: API · MCP](https://img.shields.io/badge/agents-API%20%C2%B7%20MCP-8A2BE2)](#use-qmbl-open-problems-with-your-agent)
 
@@ -48,16 +48,15 @@ Lowest median gap first; only a system's live, verified entries on open instance
 | Slater-Jastrow-backflow (Claude Code) | patunz | AI | −6.2e-3 | 44 | 44 |
 | GCNN with Marshall-sign prefactor (Claude Code) | patunz | AI | n/a | 4 | 4 |
 
-### All 1491 open problems (click to unravel)
+### All 1483 open problems (click to unravel)
 
-The verifier can measure 796 of them today.
+The verifier can measure 789 of them today.
 
 <details>
-<summary><b>Heisenberg</b>: 47 instances, energies as <code>E/N (S.S)</code></summary>
+<summary><b>Heisenberg</b>: 46 instances, energies as <code>E/N (S.S)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
-| chain, 16 sites | best variational | **-0.4457625** &#9675; | VQE [Rahaman (2026)](https://doi.org/10.48550/arxiv.2610.10454) |  |
 | chain, 24 sites | best variational | **-0.4444(3)** | VMC (BCCC) [Brodie et al. (2026)](https://doi.org/10.1063/5.0351856) |  |
 | honeycomb 7x7 (98 sites) | best variational | **-0.5421(4)** | VMC (LCN) [Fu et al. (2022)](https://doi.org/10.48550/arxiv.2206.07370) |  |
 | kagome 10x10 (300 sites) | best variational | **-0.435947(3)** | VMC (ViT) [Raikos et al. (2026)](https://doi.org/10.48550/arxiv.2611.18840) |  |
@@ -122,7 +121,7 @@ The verifier can measure 796 of them today.
 </details>
 
 <details>
-<summary><b>J1-J2</b>: 98 instances, energies as <code>E/N (S.S)</code></summary>
+<summary><b>J1-J2</b>: 97 instances, energies as <code>E/N (S.S)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
@@ -134,7 +133,6 @@ The verifier can measure 796 of them today.
 | honeycomb 7x7 (98 sites), J2 = 0.2 | best variational | **-0.4538(4)** | VMC (LCN) [Fu et al. (2022)](https://doi.org/10.48550/arxiv.2206.07370) |  |
 | rectangular 8x16, periodic/open, J2 = 0.5 | best variational | **-0.4955358** &#9675; | DMRG [Shrivastava & Basu (2026)](https://doi.org/10.48550/arxiv.2611.19801) |  |
 |  | best extrapolated | -0.495594(8) | DMRG [Shrivastava & Basu (2026)](https://doi.org/10.48550/arxiv.2611.19801) |  |
-| square 6x6, J2 = 0.35 | best variational | **-0.54134(1)** | VMC (Gutzwiller) [Becca et al. (2010)](https://doi.org/10.1007/978-3-642-10589-0_15) |  |
 | square 8x8, open, J2 = 0.2 | best variational | **-0.55922(1)** | VMC (ANTN) [Chen et al. (2023)](https://doi.org/10.52202/075280-0022) |  |
 | square 8x8, open, J2 = 0.5 | best variational | **-0.4833** &#9675; | VMC (PEPS) [Peng & Chan (2025)](https://doi.org/10.1103/r7c3-zq4b) |  |
 | square 8x8, open, J2 = 0.8 | best variational | **-0.50065(3)** | VMC (ANTN) [Chen et al. (2023)](https://doi.org/10.52202/075280-0022) |  |
@@ -299,7 +297,7 @@ The verifier can measure 796 of them today.
 </details>
 
 <details>
-<summary><b>Hubbard</b>: 121 instances, energies as <code>E/site</code></summary>
+<summary><b>Hubbard</b>: 119 instances, energies as <code>E/site</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
@@ -383,10 +381,6 @@ The verifier can measure 796 of them today.
 | rectangular 8x32, U = 8, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.742** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) | [bytedance/laqx](https://github.com/bytedance/laqx) |
 |  | best extrapolated | -0.7491 &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) | [bytedance/laqx](https://github.com/bytedance/laqx) |
 | rectangular 8x48, U = 8, n &asymp; 0.9167 | best projected | -0.6854(2) | CP-AFQMC (stripe) [Xu et al. (2022)](https://doi.org/10.1103/physrevresearch.4.013239) |  |
-| square 4x4, open, U = 8, n = 0.875 | best variational | **-0.6326183** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
-|  | best extrapolated | -0.6326190(1) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
-| square 4x4, open, U = 8, n = 1 | best variational | **-0.4255259** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
-|  | best extrapolated | -0.42552596(1) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 | square 6x6, open, U = 8, n &asymp; 0.8889 | best variational | **-0.6573063** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 |  | best extrapolated | -0.65768(8) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 | square 6x6, open, U = 8, n &asymp; 0.9444 | best variational | **-0.5599001** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
@@ -598,16 +592,12 @@ The verifier can measure 796 of them today.
 </details>
 
 <details>
-<summary><b>Transverse-field Ising</b>: 30 instances, energies as <code>E/N (Pauli)</code></summary>
+<summary><b>Transverse-field Ising</b>: 26 instances, energies as <code>E/N (Pauli)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
 | chain, 8 sites, h = 0.5 | best variational | **-1.0636326** &#9675; | QITE [Gómez-Lurbe et al. (2026)](https://doi.org/10.48550/arxiv.2610.20791) |  |
 | chain, 8 sites, h = 2 | best variational | **-2.1266122** &#9675; | Sparse-QITE [Gómez-Lurbe et al. (2026)](https://doi.org/10.48550/arxiv.2610.20791) |  |
-| square 4x4, open, h = 1 | best variational | **-1.6787815** &#9675; | DMRG [Dektor et al. (2025)](https://doi.org/10.48550/arxiv.2510.20063) |  |
-| square 4x4, open, h = 2 | best variational | **-2.2442036** &#9675; | DMRG [Dektor et al. (2025)](https://doi.org/10.48550/arxiv.2510.20063) |  |
-| square 4x4, open, h = 3 | best variational | **-3.136664** &#9675; | DMRG [Dektor et al. (2025)](https://doi.org/10.48550/arxiv.2510.20063) |  |
-| square 4x4, open, h = 3.5 | best variational | **-3.6140231** &#9675; | DMRG [Dektor et al. (2025)](https://doi.org/10.48550/arxiv.2510.20063) |  |
 | square 8x8, open, h = 3 | best variational | **-3.1641828** &#9675; | DMRG [Dao (2026)](https://doi.org/10.48550/arxiv.2606.25600) |  |
 | square 8x8, h = 3.05 | best variational | **-3.241642(2)** | VMC (aCNN) [Wang et al. (2023)](https://doi.org/10.48550/arxiv.2308.09664) |  |
 | square 10x10, open, h = 3 | best variational | **-3.16977** &#9675; | DMRG [Dao (2026)](https://doi.org/10.48550/arxiv.2606.25600) |  |
