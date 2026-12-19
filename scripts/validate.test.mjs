@@ -170,6 +170,18 @@ test("results must belong to an entry", () => {
   assert.match(e.join("\n"), /no entry submissions\/J1J2\/square_100_P_0\.5\/2026-10-01_other_x/);
 });
 
+test("AI model and harness as README.md lists them, from 2026-12-20", () => {
+  const LIST = "# x\n\n### AI models and harnesses\n\nText.\n\n- Models: Claude Opus 5.5, Claude Fable 5.2,\n  Mistral Small 3.1.\n- Harnesses: Claude Code, own scripts.\n\n## In this repository\n";
+  const dated = TEMPLATE.replace('date: "2026-10-08"', 'date: "2026-12-20"');
+  const dir = DIR.replace("2026-10-08", "2026-12-20");
+  const named = (model, harness) => dated.replace(/^ai_model:.*$/m, `ai_model: "${model}"`).replace(/^harness:.*$/m, `harness: "${harness}"`);
+  const withList = meta => { const root = repo(); fs.writeFileSync(path.join(root, "README.md"), LIST); entry(root, dir, meta); return run(root).errors.join("\n"); };
+  assert.equal(withList(named("Claude Opus 5.5, Mistral Small 3.1", "Claude Code")), "");
+  assert.match(withList(named("unknown", "Claude Code")), /ai_model "unknown" is not listed/);
+  assert.match(withList(named("Claude Fable 5.2", "agent CLIs")), /harness "agent CLIs" is not listed .* add it to that list in this pull request/);
+  const root = repo(); entry(root, DIR, TEMPLATE);
+  assert.deepEqual(run(root).errors, [], "an entry from before 2026-12-20 is not checked against the list");
+});
 test("a licence is required from 2026-12-11", () => {
   const dated = TEMPLATE.replace('date: "2026-10-08"', 'date: "2026-12-11"');
   const dir = DIR.replace("2026-10-08", "2026-12-11");
