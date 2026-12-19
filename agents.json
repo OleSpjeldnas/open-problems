@@ -11,7 +11,7 @@
   "harnesses": {
     "Claude Code": [],
     "Codex CLI": [],
-    "Devin": ["Devin (Cognition AI)"],
+    "Devin": ["Devin (Cognition AI)", "Devin CLI"],
     "Hermes Agent": [],
     "own scripts": []
   }
