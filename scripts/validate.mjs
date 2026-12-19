@@ -19,6 +19,17 @@ const ENTRY_DIR = /^(\d{4}-\d{2}-\d{2})_[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // checkpoints and samples live elsewhere, linked from metadata
 const LOG = name => name === "log.txt" || name.endsWith(".log");
 const LICENCE_FROM = "2026-12-11"; // state.licence is required from this entry date on
+const AGENT_NAMES_FROM = "2026-12-20"; // ai_model and harness as README.md lists them, from this entry date on
+
+// The names README.md lists under "AI models and harnesses" (2026-12-19): the Arena on qmbl.org
+// ranks AI agents by them, so free text would split one agent into several rows. A new name is
+// allowed: the pull request adds it to that list, where the maintainers see it.
+export function agentNames(readme) {
+  const section = readme.split(/^### AI models and harnesses[ \t]*$/m)[1]?.split(/^#{2,3} /m)[0] ?? "";
+  const list = key => (section.split(/^- /m).find(item => item.startsWith(`${key}:`)) ?? "").slice(key.length + 1)
+    .replace(/\s+/g, " ").trim().replace(/\.$/, "").split(",").map(n => n.trim()).filter(Boolean);
+  return { ai_model: new Set(list("Models")), harness: new Set(list("Harnesses")) };
+}
 
 // ---------------------------------------------------------------- plain YAML
 function scalar(raw, where) {
@@ -121,6 +132,7 @@ export function validate(root, qmbl) {
   const at = p => path.join(root, p);
   const schema = JSON.parse(fs.readFileSync(at("schema/metadata.schema.json"), "utf8"));
   const template = fs.readFileSync(at("template/README.md"), "utf8");
+  const names = agentNames(fs.existsSync(at("README.md")) ? fs.readFileSync(at("README.md"), "utf8") : "");
 
   // submissions/<model>/<instance>/<entry>/<file>
   const entries = new Map();
@@ -165,8 +177,12 @@ export function validate(root, qmbl) {
       errors.push(`${where}/metadata.yaml: sigma_per_site is given, so sigma_method must say how it was estimated`);
     // Which AI model and which harness did the work, where an AI system did (2026-11-26): the arena
     // on qmbl.org filters by them.
+    // From 2026-12-20 each name as README.md lists it (agentNames); ai_model may list several, by commas.
     if (meta.ai_involvement !== "human") for (const k of ["ai_model", "harness"])
       if (meta[k] == null) errors.push(`${where}/metadata.yaml: ai_involvement is ${meta.ai_involvement}, so ${k} must say which`);
+      else if (meta.date >= AGENT_NAMES_FROM)
+        for (const n of (k === "ai_model" ? String(meta[k]).split(",") : [String(meta[k])]).map(x => x.trim()))
+          if (!names[k].has(n)) errors.push(`${where}/metadata.yaml: ${k} "${n}" is not listed under "AI models and harnesses" in README.md; write it as listed there, or add it to that list in this pull request`);
     // The state formats of the verifier (its README, "The state you submit"; 2026-10-15).
     const s = meta.state, fw = s.framework;
     const form = { flax: /\.py:/, torch: /\.py:/, jax: /\.py:/, python: /\.py:/, julia: /\.jl$/, c: /\.so$/ }[fw];
