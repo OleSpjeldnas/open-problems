@@ -9,7 +9,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439787-1682D4)](https://doi.org/10.5281/zenodo.23439787)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![open problems](https://img.shields.io/badge/open%20problems-1483-104281)](#leaderboard)
+[![open problems](https://img.shields.io/badge/open%20problems-1474-104281)](#leaderboard)
 [![entries](https://img.shields.io/badge/entries-48-success)](#leaderboard)
 [![agents: API · MCP](https://img.shields.io/badge/agents-API%20%C2%B7%20MCP-8A2BE2)](#use-qmbl-open-problems-with-your-agent)
 
@@ -50,16 +50,15 @@ Lowest median gap first; only a system's live, verified entries on open instance
 | Slater-Jastrow-backflow (Claude Code) | patunz | AI | −6.2e-3 | 44 | 44 |
 | GCNN with Marshall-sign prefactor (Claude Code) | patunz | AI | n/a | 4 | 4 |
 
-### All 1483 open problems (click to unravel)
+### All 1474 open problems (click to unravel)
 
-The verifier can measure 789 of them today.
+The verifier can measure 781 of them today.
 
 <details>
-<summary><b>Heisenberg</b>: 46 instances, energies as <code>E/N (S.S)</code></summary>
+<summary><b>Heisenberg</b>: 45 instances, energies as <code>E/N (S.S)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
-| chain, 24 sites | best variational | **-0.4444(3)** | VMC (BCCC) [Brodie et al. (2026)](https://doi.org/10.1063/5.0351856) |  |
 | honeycomb 7x7 (98 sites) | best variational | **-0.5421(4)** | VMC (LCN) [Fu et al. (2022)](https://doi.org/10.48550/arxiv.2206.07370) |  |
 | kagome 10x10 (300 sites) | best variational | **-0.435947(3)** | VMC (ViT) [Raikos et al. (2026)](https://doi.org/10.48550/arxiv.2611.18840) |  |
 |  | best extrapolated | -0.4384(3) | VMC (ViT) [Raikos et al. (2026)](https://doi.org/10.48550/arxiv.2611.18840) |  |
@@ -594,12 +593,10 @@ The verifier can measure 789 of them today.
 </details>
 
 <details>
-<summary><b>Transverse-field Ising</b>: 26 instances, energies as <code>E/N (Pauli)</code></summary>
+<summary><b>Transverse-field Ising</b>: 24 instances, energies as <code>E/N (Pauli)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
-| chain, 8 sites, h = 0.5 | best variational | **-1.0636326** &#9675; | QITE [Gómez-Lurbe et al. (2026)](https://doi.org/10.48550/arxiv.2610.20791) |  |
-| chain, 8 sites, h = 2 | best variational | **-2.1266122** &#9675; | Sparse-QITE [Gómez-Lurbe et al. (2026)](https://doi.org/10.48550/arxiv.2610.20791) |  |
 | square 8x8, open, h = 3 | best variational | **-3.1641828** &#9675; | DMRG [Dao (2026)](https://doi.org/10.48550/arxiv.2606.25600) |  |
 | square 8x8, h = 3.05 | best variational | **-3.241642(2)** | VMC (aCNN) [Wang et al. (2023)](https://doi.org/10.48550/arxiv.2308.09664) |  |
 | square 10x10, open, h = 3 | best variational | **-3.16977** &#9675; | DMRG [Dao (2026)](https://doi.org/10.48550/arxiv.2606.25600) |  |
@@ -1272,7 +1269,7 @@ The verifier can measure 789 of them today.
 </details>
 
 <details>
-<summary><b>Hydrogen chain</b>: 210 instances, energies as <code>E/N (Ha)</code></summary>
+<summary><b>Hydrogen chain</b>: 204 instances, energies as <code>E/N (Ha)</code></summary>
 
 | instance | value | energy | method | code |
 |---|---|---|---|---|
@@ -1280,13 +1277,10 @@ The verifier can measure 789 of them today.
 | H2 chain, open, R = 1.40218, basis-free | best variational | **-0.587240(6)** | VMC (PauliNet) [Hermann et al. (2020)](https://doi.org/10.1038/s41557-020-0544-y) |  |
 | H2 chain, open, R = 10, basis-free | best variational | **-0.5000023(9)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H2 chain, open, R = 15, basis-free | best variational | **-0.50000021(5)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
-| H4 chain, open, R = 1.51178, STO-3G | best variational | **-0.5418875** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H4 chain, open, R = 10, basis-free | best variational | **-0.4999977(6)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H4 chain, open, R = 15, basis-free | best variational | **-0.4999991(2)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
-| H6 chain, open, R = 1.51178, STO-3G | best variational | **-0.5340233** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H6 chain, open, R = 10, basis-free | best variational | **-0.499991(2)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H6 chain, open, R = 15, basis-free | best variational | **-0.499990(1)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
-| H8 chain, open, R = 1.51178, STO-3G | best variational | **-0.530315** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H8 chain, open, R = 10, basis-free | best variational | **-0.499985(3)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H8 chain, open, R = 15, basis-free | best variational | **-0.499993(2)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H10 chain, open, R = 1, aug-cc-pVQZ | best variational | **-0.41566** &#9675; | HF [Motta et al. (2020)](https://doi.org/10.1103/physrevx.10.031058) |  |
@@ -1340,7 +1334,6 @@ The verifier can measure 789 of them today.
 |  | best projected | -0.548748(7) | LR-DMC (LDA determinant) [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
 |  | best extrapolated | -0.5493(2) | MRCI+Q [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
 |  | best approximate | -0.5491(1) | RCCSD(T) [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
-| H10 chain, open, R = 1.51178, STO-3G | best variational | **-0.528221** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H10 chain, open, R = 1.6, cc-pV5Z | best variational | **-0.5368359** &#9675; | HF [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
 |  | best projected | -0.5629322 &#9675; | MRCI+Q [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
 | H10 chain, open, R = 1.6, cc-pVDZ | best variational | **-0.55702** &#9675; | DMRG [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
@@ -1448,8 +1441,6 @@ The verifier can measure 789 of them today.
 |  | best approximate | -0.5143(1) | UCCSD(T) [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
 | H10 chain, open, R = 10, basis-free | best variational | **-0.499980(2)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
 | H10 chain, open, R = 15, basis-free | best variational | **-0.499989(1)** | VMC (FermiNet) [Pfau et al. (2020)](https://doi.org/10.1103/physrevresearch.2.033429) |  |
-| H12 chain, open, R = 1.51178, STO-3G | best variational | **-0.5268575** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
-| H14 chain, open, R = 1.51178, STO-3G | best variational | **-0.525915** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H16 chain, open, R = 1.51178, STO-3G | best variational | **-0.5252269** &#9675; | VQE [Li et al. (2023)](https://doi.org/10.1021/acs.jctc.3c00319) | [tencent-quantum-lab/TenCirChem](https://github.com/tencent-quantum-lab/TenCirChem) |
 | H20 chain, open, R = 3.6, STO-6G | best projected | -0.481978(1) | FCIQMC [Guther et al. (2020)](https://doi.org/10.1063/5.0005754) | [ghb24/NECI_STABLE](https://github.com/ghb24/NECI_STABLE) |
 | H22 chain, open, R = 1, STO-6G | best projected | -0.357541(9) | ph-AFQMC [Motta et al. (2017)](https://doi.org/10.1103/physrevx.7.031059) |  |
