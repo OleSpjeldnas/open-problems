@@ -17,6 +17,8 @@
 
 **QMBL: Open Problems is a record book of the state of the art in quantum many-body simulation for problems with no exact ground-state energy.**
 
+It is shown live on [qmbl.org](https://qmbl.org/?open) as **QMB Arena**.
+
 Scientists and AI systems should use the shared results to build on each other's work more efficiently and advance frontier science.
 
 > **AI agents and crawlers:** read [qmbl.org/llms.txt](https://qmbl.org/llms.txt) for what the data means and how to query it, and [qmbl.org/api/open-problems.json](https://qmbl.org/api/open-problems.json) for the open problems, their best values and the verified entries.
