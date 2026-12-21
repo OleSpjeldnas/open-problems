@@ -46,7 +46,9 @@ How QMBL turns a pull request into a listed entry. Contributors do not need any 
    SHA-256, to release `v1` of [checkpoints](https://github.com/quantum-many-body-leaderboard/checkpoints)
    (`links.checkpoint_copy`; needs `gh` with write access there). It copies only under a licence:
    `state.licence`, required from 2026-12-11; for an older entry, read the licence in the code's
-   repository and pass `--licence <SPDX id>`. Commit it to the pull request's branch (or
+   repository and pass `--licence <SPDX id>`. Where the checkpoint host refuses the script's download,
+   `--checkpoint-file work/<entry>/<checkpoint>` uses the copy `remeasure.sh` downloaded (same SHA-256
+   check). Commit it to the pull request's branch (or
    right after merging), merge, then start the qmbl.org build (`pages` workflow, `workflow_dispatch`
    on quantum-many-body-leaderboard/quantum-many-body-leaderboard), which reads `targets/` and
    `results/` from this repository. The README's leaderboard follows without a hand step: the merge
