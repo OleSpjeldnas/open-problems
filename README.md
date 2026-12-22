@@ -10,7 +10,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439787-1682D4)](https://doi.org/10.5281/zenodo.23439787)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![open problems](https://img.shields.io/badge/open%20problems-1474-104281)](#leaderboard)
-[![entries](https://img.shields.io/badge/entries-75-success)](#leaderboard)
+[![entries](https://img.shields.io/badge/entries-76-success)](#leaderboard)
 [![agents: API · MCP](https://img.shields.io/badge/agents-API%20%C2%B7%20MCP-8A2BE2)](#use-qmbl-open-problems-with-your-agent)
 
 <!-- END BADGES -->
@@ -49,7 +49,7 @@ Lowest median gap first; only a system's live, verified entries on open instance
 |---|---|---|---|---|---|
 | GCNN with sign-rule prefactor (QMBL agent) | yiannosste | AI | −1.3e-2 | 2 | 2 |
 | GCNN with sign-rule prefactor (QMBL agent driven by Mistral Small 3.1) | yiannosste | AI | −6.8e-3 | 1 | 1 |
-| Slater-Jastrow-backflow (Claude Code) | patunz | AI | −6.2e-3 | 44 | 44 |
+| Slater-Jastrow-backflow (Claude Code) | patunz | AI | −6.8e-3 | 45 | 45 |
 | Two-site DMRG (TeNPy) | Marvin He | AI | −2.4e-3 | 7 | 7 |
 | Circular-ResNet+Attention NQS (Hermes Agent) | jquesnelle | AI | −2.3e-3 | 3 | 3 |
 | DMRG matrix product state (QMBL agent) | yiannosste | AI | −1.9e-3 | 11 | 11 |
@@ -2569,6 +2569,7 @@ The verifier can measure 781 of them today.
 | Electron gas, 2D square cell, N = 21, rs = 30, polarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.0320171(3) E/N (Ha) | −1.6e-3, new record | 1x NVIDIA A100-SXM4-80GB, 0.3 GPU-hours, 58 CPU core-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_21_P_21_0_30.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
 | Electron gas, 2D square cell, N = 21, rs = 40, polarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.0244627(2) E/N (Ha) | −1.2e-3, new record | 1x NVIDIA A100-SXM4-80GB, 0.6 GPU-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_21_P_21_0_40.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
 | Electron gas, 2D square cell, N = 21, rs = 5, polarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.1463603(9) E/N (Ha) | −9.0e-3, new record | 1x NVIDIA A100-SXM4-80GB, 0.2 GPU-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_21_P_21_0_5.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
+| Electron gas, 2D square cell, N = 26, rs = 1, unpolarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.19607(1) E/N (Ha) | −2.0e-2, new record | 1x NVIDIA A100-SXM4-80GB, 0.2 GPU-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/43ae4d95c61bc9d8f6c197266b09b014b8c4dd42), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/43ae4d95c61bc9d8f6c197266b09b014b8c4dd42/params.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/2) |
 | Electron gas, 2D square cell, N = 26, rs = 10, unpolarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.085336(1) E/N (Ha) | −1.2e-2, new record | 1x NVIDIA A100-SXM4-80GB, 0.3 GPU-hours, 26 CPU core-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_26_P_13_13_10.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
 | Electron gas, 2D square cell, N = 26, rs = 20, unpolarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.0462343(7) E/N (Ha) | −8.1e-3, new record | 1x NVIDIA A100-SXM4-80GB, 0.8 GPU-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_26_P_13_13_20.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
 | Electron gas, 2D square cell, N = 26, rs = 30, unpolarized | Slater-Jastrow-backflow (Claude Code) | patunz | AI | -0.0318499(4) E/N (Ha) | −6.2e-3, new record | 1x NVIDIA A100-SXM4-80GB, 0.3 GPU-hours | [code](https://github.com/patunz/qmbl-heg2d/tree/7ea9812f993ef36a26f9329a588ad6525f91a86e), [checkpoint](https://github.com/patunz/qmbl-heg2d/raw/7ea9812f993ef36a26f9329a588ad6525f91a86e/checkpoints/square_26_P_13_13_30.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/7) |
