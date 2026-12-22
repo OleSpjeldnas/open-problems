@@ -30,7 +30,12 @@ How QMBL turns a pull request into a listed entry. Contributors do not need any 
    (QMBL RULES.md 8.4) covers the adapter as part of the code that runs.
 4. **Decide.** `work/<entry>/entry.json` says `verified: true` only if both measurements qualify
    (every gate passes or warns, the verifier's `DESIGN.md`) and agree within 2.5 sigma, and the energy is
-   not below an exact one. Below a projected or extrapolated energy is allowed, but the entry lists
+   not below an exact one. A measurement that fails only the burn-in gate (`thermalisation`: the
+   sampler had not reached equilibrium) says nothing about the state and is repeated with a new seed;
+   `op_verify.py combine` then pairs the two measurements that qualify (2026-12-22). A failed gate on
+   the state itself (`kinetic_paths`, `compression`, `continuity` and the others in `physics_gates`), or
+   two qualifying measurements that disagree with the submitted energy, is not repeated: the entry does
+   not verify. Below a projected or extrapolated energy is allowed, but the entry lists
    those references; a second measurement with a different sampler comes before any public claim:
    `SECOND_TO=work/<entry>/score_<seed>.json maintainer/remeasure.sh ...` runs one measurement with
    the verifier's second sampler and local-energy code (`score --second`, v1.12) and combines it with
