@@ -17,6 +17,8 @@
 // checkpoint_sha256 and uploaded as an asset of release v1 of quantum-many-body-leaderboard/checkpoints
 // (gh, logged in with write access there). It is copied only under a licence: state.licence, or for
 // an entry from before that field (2026-12-11) --licence, read from the code's repository.
+// --checkpoint-file reads the copy remeasure.sh downloaded instead of downloading again (Zenodo refuses
+// Node's own requests, 2026-12-21); it is checked against checkpoint_sha256 all the same.
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -26,13 +28,17 @@ import { parseYaml } from "../scripts/validate.mjs";
 
 const AGREE_SIGMAS = 2.5;
 const RECORD_SIGMAS = 2;
+const DETERMINISTIC_RTOL = 1e-9;
 const CHECKPOINTS = { repo: "quantum-many-body-leaderboard/checkpoints", tag: "v1" };
 const argv = process.argv.slice(2);
 const li = argv.indexOf("--licence");
 const licenceArg = li < 0 ? null : argv.splice(li, 2)[1];
+const ci = argv.indexOf("--checkpoint-file");
+const checkpointFile = ci < 0 ? null : argv.splice(ci, 2)[1];
 const [dir, combined, pr] = argv;
 if (!dir || !combined) {
-  console.error("usage: node maintainer/publish.mjs <entry folder> <entry.json> [pull request URL] [--licence <SPDX id>]");
+  console.error("usage: node maintainer/publish.mjs <entry folder> <entry.json> [pull request URL] [--licence <SPDX id>]" +
+    " [--checkpoint-file <the checkpoint remeasure.sh downloaded>]");
   process.exit(2);
 }
 const rel = path.relative("submissions", path.resolve(dir)).split(path.sep);
@@ -54,9 +60,13 @@ if (meta.state.checkpoint_url != null) {
     console.error(`${dir}: no state.licence; read the licence in the code's repository and pass --licence <SPDX id>`);
     process.exit(2);
   }
-  const res = await fetch(meta.state.checkpoint_url);
-  if (!res.ok) { console.error(`checkpoint download: HTTP ${res.status} for ${meta.state.checkpoint_url}`); process.exit(1); }
-  const bytes = Buffer.from(await res.arrayBuffer());
+  let bytes;
+  if (checkpointFile) bytes = fs.readFileSync(checkpointFile);
+  else {
+    const res = await fetch(meta.state.checkpoint_url);
+    if (!res.ok) { console.error(`checkpoint download: HTTP ${res.status} for ${meta.state.checkpoint_url}`); process.exit(1); }
+    bytes = Buffer.from(await res.arrayBuffer());
+  }
   const sha = crypto.createHash("sha256").update(bytes).digest("hex");
   if (sha !== meta.state.checkpoint_sha256.toLowerCase()) {
     console.error(`checkpoint SHA-256 ${sha}, metadata.yaml says ${meta.state.checkpoint_sha256}`);
@@ -75,7 +85,11 @@ if (meta.state.checkpoint_url != null) {
   if (backSha !== sha) { console.error(`the copy at ${copy} does not match (HTTP ${back.status}, SHA-256 ${backSha})`); process.exit(1); }
 }
 const E = meta.energy_per_site, S = meta.sigma_per_site ?? null, t = v.target;
-const agreement = Math.abs(E - v.energy_per_site) / Math.hypot(S ?? 0, v.sigma_per_site ?? 0);
+const scale = Math.hypot(S ?? 0, v.sigma_per_site ?? 0);
+// No error bar on either side (a deterministic state, e.g. an MPS contracted exactly, 2026-12-21): the two energies
+// agree when they differ only by the rounding of the printed value.
+const agreement = scale > 0 ? Math.abs(E - v.energy_per_site) / scale
+  : Math.abs(E - v.energy_per_site) <= DETERMINISTIC_RTOL * Math.abs(E) ? 0 : Infinity;
 const flags = v.verified ? [] : [...(v.problems ?? ["did not verify"])];
 if (E < v.energy_per_site && !(agreement <= AGREE_SIGMAS))
   flags.push(`the submitted energy ${E} lies ${agreement.toFixed(2)} combined error bars below QMBL's re-measurement ${v.energy_per_site} (at most ${AGREE_SIGMAS})`);
