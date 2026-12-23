@@ -63,6 +63,7 @@ Lowest median gap first; only a system's live, verified entries on open instance
 | Stripe Slater-Jastrow-backflow, full-parameter SR (Devin) | Alex Kaplan | AI | −5.0e-4 | 1 | 1 |
 | Shell-dressed two-step Lanczos doublet | scidis | human + AI | −5.0e-4 | 1 | 1 |
 | NeuralHubbard Pfaffian backflow, C4v B1 projected (Devin) | Alex Kaplan / Devin | AI | −4.5e-4 | 1 | 1 |
+| NeuralHubbard Pfaffian backflow, C4v B2 projected (Devin) | Alex Kaplan / Devin | AI | −4.3e-4 | 1 | 1 |
 | Two-site DMRG (TeNPy) | Marvin He | AI | −3.7e-4 | 7 | 5 |
 | LatticeViT with Marshall sign and J2 continuation | scidis | human + AI | −3.1e-4 | 1 | 0 |
 | DMRG matrix product state (QMBL agent) | yiannosste | AI | −1.9e-4 | 11 | 6 |
@@ -72,7 +73,6 @@ Lowest median gap first; only a system's live, verified entries on open instance
 | GCNN with Marshall-sign prefactor (Claude Code) | patunz | AI | +7.2e-4 | 4 | 3 |
 | GCNN with 120-degree phase prefactor (QMBL agent) | yiannosste | AI | +3.0e-3 | 1 | 0 |
 | D4-equivariant Marshall-sign CNN | scidis | human + AI | +6.1e-3 | 2 | 1 |
-| NeuralHubbard Pfaffian backflow, C4v B2 projected (Devin) | Alex Kaplan / Devin | AI | n/a | 1 | 1 |
 | Particle-hole image of Slater-Jastrow-DH with compiled 2-step Lanczos | scidis | human + AI | n/a | 1 | 1 |
 
 ### All 1474 open problems (click to unravel)
@@ -362,7 +362,7 @@ The verifier can measure 781 of them today.
 | rectangular 4x8, periodic/open, U = 8, n = 0.875 | best variational | **-0.7363906** | DMRG [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/programs/dmrg_itensors_hubbard/rectangular-4x8_32_PO_14_8.jl) |
 |  | best extrapolated | -0.736431(9) | DMRG [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/programs/dmrg_itensors_hubbard/rectangular-4x8_32_PO_14_8.jl) |
 | rectangular 6x16, open, U = 8, n = 0.875 | best variational | **-0.70307** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) |  |
-| rectangular 6x16, U = 8, n = 0.875 | best variational | **-0.75412(3)** | VMC (Propagator backflow) [Liu & Zhang (2026)](https://doi.org/10.48550/arxiv.2612.11302) |  |
+| rectangular 6x16, U = 8, n = 0.875 | best variational | **-0.75781(3)** | VMC (Backflow) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 | rectangular 6x32, U = 8, n = 0.875 | best variational | **-0.7483** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x40, U = 12, n = 0.875, t12 (t2 = -0.1) | best variational | **-0.6206** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x40, U = 12, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.6187** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
@@ -371,11 +371,11 @@ The verifier can measure 781 of them today.
 | rectangular 6x40, U = 12, n = 0.875, t12 (t2 = -0.4) | best variational | **-0.622** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x40, U = 12, n = 0.875, t12 (t2 = -0.45) | best variational | **-0.624** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x40, U = 12, n = 0.875, t12 (t2 = -0.5) | best variational | **-0.626** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
-| rectangular 6x48, U = 8, n &asymp; 0.8333 | best variational | **-0.82075(3)** | VMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_120_8/VMC-stripes/vmc_hubbard.sh) |
+| rectangular 6x48, U = 8, n &asymp; 0.8333 | best variational | **-0.82189(3)** | VMC (SJB) Alex Kaplan / Devin… | [alkaplan/qmbl-hubbard-6x48](https://github.com/alkaplan/qmbl-hubbard-6x48) |
 |  | best projected | -0.82575(2) | FN-GFMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_120_8/FN-stripes/fn_hubbard.sh) |
-| rectangular 6x48, U = 8, n = 0.875 | best variational | **-0.74834(3)** | VMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_8/VMC-stripes/vmc_hubbard.sh) |
+| rectangular 6x48, U = 8, n = 0.875 | best variational | **-0.74910(4)** | VMC (SJB) Alex Kaplan / Devin… | [alkaplan/qmbl-hubbard-6x48](https://github.com/alkaplan/qmbl-hubbard-6x48) |
 |  | best projected | -0.75398(2) | FN-GFMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_8/FN-stripes/fn_hubbard.sh) |
-| rectangular 6x48, U = 12, n = 0.875 | best variational | **-0.62556(3)** | VMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh) |
+| rectangular 6x48, U = 12, n = 0.875 | best variational | **-0.62668(5)** | VMC (BCS backflow) Alex Kaplan / Devin… | [alkaplan/qmbl-hubbard-6x48](https://github.com/alkaplan/qmbl-hubbard-6x48) |
 |  | best projected | -0.63217(2) | FN-GFMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh) |
 | rectangular 6x48, U = 12, n = 0.875, t12 (t2 = -0.1) | best variational | **-0.6147** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x48, U = 12, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.6113** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
@@ -389,7 +389,7 @@ The verifier can measure 781 of them today.
 | rectangular 6x48, U = 12, n = 0.875, t12 (t2 = 0.15) | best variational | **-0.6464** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x48, U = 12, n = 0.875, t12 (t2 = 0.2) | best variational | **-0.6562** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 6x48, U = 12, n = 0.875, t12 (t2 = 0.25) | best variational | **-0.6669** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
-| rectangular 6x48, U = 8, n &asymp; 0.9167 | best variational | **-0.67269(3)** | VMC (Jastrow + BF) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | [run script](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh) |
+| rectangular 6x48, U = 8, n &asymp; 0.9167 | best variational | **-0.67303(4)** | VMC (SJB) Kaplan (2026) | [alkaplan/qmbl-hubbard-6x48](https://github.com/alkaplan/qmbl-hubbard-6x48) |
 |  | best projected | -0.6862(2) | CP-AFQMC (stripe) [Xu et al. (2022)](https://doi.org/10.1103/physrevresearch.4.013239) |  |
 | rectangular 6x64, U = 8, n = 0.875 | best variational | **-0.7482** &#9675; | VMC (Jastrow + BF) [Marino et al. (2022)](https://doi.org/10.21468/scipostphys.12.6.180) |  |
 | rectangular 8x10, U = 8, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.7427** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) | [bytedance/laqx](https://github.com/bytedance/laqx) |
@@ -413,18 +413,18 @@ The verifier can measure 781 of them today.
 |  | best extrapolated | -0.65768(8) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 | square 6x6, open, U = 8, n &asymp; 0.9444 | best variational | **-0.5599001** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 |  | best extrapolated | -0.55997(2) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
-| square 6x6, U = 4, n &asymp; 0.6667 | best variational | **-1.1834(1)** | VAFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
+| square 6x6, U = 4, n &asymp; 0.6667 | best variational | **-1.18410(3)** | VMC (SJ) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 |  | best projected | -1.18525(4) | CP-AFQMC [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
-| square 6x6, U = 4, n &asymp; 1.3333 | best variational | **0.14926(3)** | Particle-hole image of Slater-Jastrow-DH with compiled 2-step Lanczos, verified entry |  |
+| square 6x6, U = 4, n &asymp; 1.3333 | best variational | **0.14926(3)** | VMC (SJ) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 |  | best projected | 0.14809(4) | CP-AFQMC [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
 | square, 50 sites, U = 8, n = 0.84 | best variational | **-0.82328(3)** | VAFQMC [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) |  |
 | square 8x8, open, U = 8, n = 0.875 | best variational | **-0.69952** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) |  |
 |  | best extrapolated | -0.704(1) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 | square 8x8, open, U = 8, n &asymp; 0.9688 | best variational | **-0.5322603** &#9675; | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
 |  | best extrapolated | -0.5335(3) | DMRG [Liu et al. (2025)](https://doi.org/10.1103/r4q9-4yvj) | [hczhai/2d-hubbard-dmrg-2024](https://github.com/hczhai/2d-hubbard-dmrg-2024) |
-| square 8x8, U = 4, n = 0.4375 | best variational | **-1.07148(1)** | NeuralHubbard Pfaffian backflow, C4v B2 projected (Devin), verified entry |  |
+| square 8x8, U = 4, n = 0.4375 | best variational | **-1.07148(1)** | VMC (Pfaffian backflow) Alex Kaplan / Devin… | [alkaplan/qmbl-hubbard-8x8](https://github.com/alkaplan/qmbl-hubbard-8x8) |
 |  | best projected | -1.07180(2) | CP-AFQMC [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
-| square 8x8, U = 4, n = 0.6875 | best variational | **-1.1846** &#9675; | VMC (tensor BF) [Liang (2025)](https://doi.org/10.48550/arXiv.2507.01856) |  |
+| square 8x8, U = 4, n = 0.6875 | best variational | **-1.18514(2)** | VMC (Pfaffian backflow) Alex Kaplan / Devin… | [alkaplan/qmbl-hubbard-8x8](https://github.com/alkaplan/qmbl-hubbard-8x8) |
 |  | best projected | -1.1858(2) | CP-AFQMC [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
 | square 8x8, U = 4, n &asymp; 0.7813 | best variational | **-1.13048(8)** | VAFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
 |  | best projected | -1.13253(3) | CP-AFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
@@ -438,9 +438,9 @@ The verifier can measure 781 of them today.
 |  | best projected | -0.7616(1) | CP-AFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
 | square 8x8, U = 8, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.75058(1)** | VMC (transformer BF) [Viteritti et al. (2026)](https://doi.org/10.48550/arxiv.2604.21978) |  |
 |  | best extrapolated | -0.7540(4) | VMC (transformer BF) [Viteritti et al. (2026)](https://doi.org/10.48550/arxiv.2604.21978) |  |
-| square 10x10, U = 4, n = 0.8 | best variational | **-1.11097(6)** | VAFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
+| square 10x10, U = 4, n = 0.8 | best variational | **-1.11261(1)** | VMC (Backflow) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 |  | best projected | -1.11378(3) | CP-AFQMC (UHF) [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
-| square 12x12, U = 4, n &asymp; 0.8056 | best variational | **-1.1061** &#9675; | VMC (tensor BF) [Liang (2025)](https://doi.org/10.48550/arXiv.2507.01856) |  |
+| square 12x12, U = 4, n &asymp; 0.8056 | best variational | **-1.10765(1)** | VMC (Backflow) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 |  | best projected | -1.10912(3) | CP-AFQMC (UHF) [Shi & Zhang (2013)](https://doi.org/10.1103/physrevb.88.125132) |  |
 | square 12x12, U = 2, n &asymp; 0.8333 | best variational | **-1.29500(3)** | VMC (HFPS) [Roth et al. (2025)](https://doi.org/10.48550/arxiv.2511.07566) | *uses [Quantax](https://github.com/ChenAo-Phys/quantax)* |
 | square 12x12, U = 4, n &asymp; 0.8333 | best variational | **-1.0751(1)** | VMC (HFPS) [Roth et al. (2025)](https://doi.org/10.48550/arxiv.2511.07566) | *uses [Quantax](https://github.com/ChenAo-Phys/quantax)* |
@@ -449,7 +449,7 @@ The verifier can measure 781 of them today.
 | square 12x12, U = 15, n &asymp; 0.8333 | best variational | **-0.66690(5)** | VMC (HFPS) [Roth et al. (2025)](https://doi.org/10.48550/arxiv.2511.07566) | *uses [Quantax](https://github.com/ChenAo-Phys/quantax)* |
 | square 12x12, U = -8, n = 0.875 | best variational | **-4.0159** &#9675; | VMC (ACE) [Gu et al. (2026)](https://doi.org/10.1103/2kq2-5g5q) | *uses [LaQX](https://github.com/bytedance/laqx)* |
 |  | best projected | -4.0161 &#9675; | FN-GFMC (ACE) [Gu et al. (2026)](https://doi.org/10.1103/2kq2-5g5q) |  |
-| square 12x12, U = 8, n = 0.875 | best variational | **-0.7567** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) | [bytedance/laqx](https://github.com/bytedance/laqx) |
+| square 12x12, U = 8, n = 0.875 | best variational | **-0.75747(2)** | VMC (Pair state) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 | square 12x12, U = 8, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.74425(1)** | VMC (SBP) [Rende et al. (2026)](https://doi.org/10.48550/arxiv.2608.12465) |  |
 | square 16x16, open, U = 8, n = 0.875 | best variational | **-0.728** &#9675; | VMC (ACE) [Gu et al. (2026)](https://doi.org/10.1103/2kq2-5g5q) | *uses [LaQX](https://github.com/bytedance/laqx)* |
 |  | best projected | -0.7288 &#9675; | FN-GFMC (ACE) [Gu et al. (2026)](https://doi.org/10.1103/2kq2-5g5q) |  |
@@ -509,7 +509,7 @@ The verifier can measure 781 of them today.
 | square 8x8, open, J = 0.4, 8 holes | best variational | **-0.61212(2)** | VMC (fPEPS) [Dong et al. (2020)](https://doi.org/10.1038/s41535-020-0226-4) |  |
 | square 8x8, J = 0.2, 14 holes | best variational | **-0.685(1)** | Power-Lanczos [Shih et al. (2001)](https://doi.org/10.1016/s0022-3697(01)00112-3) |  |
 |  | best extrapolated | -0.690(5) | Power-Lanczos [Shih et al. (2001)](https://doi.org/10.1016/s0022-3697(01)00112-3) |  |
-| square 8x8, J = 0.4, 8 holes | best variational | **-0.64266(8)** | VMC (Gutzwiller) [Sorella et al. (2002)](https://doi.org/10.1103/physrevlett.88.117002) |  |
+| square 8x8, J = 0.4, 8 holes | best variational | **-0.66337(6)** | VMC (Pair state) scidis… | [OleSpjeldnas/scidis-discoveries](https://github.com/OleSpjeldnas/scidis-discoveries) |
 |  | best projected | -0.66672(6) | FN-GFMC (Gutzwiller) [Sorella et al. (2002)](https://doi.org/10.1103/physrevlett.88.117002) |  |
 |  | best extrapolated | -0.671(1) | VMC (Gutzwiller) [Sorella et al. (2002)](https://doi.org/10.1103/physrevlett.88.117002) |  |
 | square 12x12, open, J = 0.4, 18 holes | best variational | **-0.63032(1)** | VMC (fPEPS) [Dong et al. (2020)](https://doi.org/10.1038/s41535-020-0226-4) |  |
@@ -2571,7 +2571,7 @@ The verifier can measure 781 of them today.
 | Hubbard rectangular 6x48, U = 8, n &asymp; 0.9167 | Stripe Slater-Jastrow-backflow, full-parameter SR (Devin) | Alex Kaplan | AI | -0.67303(4) E/site | −5.0e-4, new record | 1x NVIDIA Tesla T4 (optimisation), 1x NVIDIA H100 80GB per verifier score, 3.6 GPU-hours | [code](https://github.com/alkaplan/qmbl-hubbard-6x48/tree/1b9736ab4dc4c32c4b8c1bd28bdb5922a3dcd427), [checkpoint](https://github.com/alkaplan/qmbl-hubbard-6x48/raw/1b9736ab4dc4c32c4b8c1bd28bdb5922a3dcd427/u8-nf132/state.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/30) |
 | Hubbard square 6x6, U = 4, n &asymp; 0.6667 | Slater-Jastrow-DH with compiled 2-step Lanczos | scidis | human + AI | -1.18410(3) E/site | −5.9e-4, new record | 1 CUDA GPU on Google Colab (A100-SXM4-40GB), 0.2 GPU-hours | [code](https://github.com/OleSpjeldnas/scidis-discoveries/tree/48305421124f016c1afcb55b40be3e6f7791019a), [checkpoint](https://github.com/OleSpjeldnas/scidis-discoveries/releases/download/qmbl-wave1-2026-12-18/hubbard36_pair_ls2.msgpack), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/71) |
 | Hubbard square 6x6, U = 4, n &asymp; 1.3333 | Particle-hole image of Slater-Jastrow-DH with compiled 2-step Lanczos | scidis | human + AI | 0.14926(3) E/site | first state, new record | 1 CUDA GPU on Google Colab (A100-SXM4-40GB), 0.2 GPU-hours | [code](https://github.com/OleSpjeldnas/scidis-discoveries/tree/48305421124f016c1afcb55b40be3e6f7791019a), [checkpoint](https://github.com/OleSpjeldnas/scidis-discoveries/releases/download/qmbl-wave1-2026-12-18/hubbard36_pair_ls2.msgpack), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/72) |
-| Hubbard square 8x8, U = 4, n = 0.4375 | NeuralHubbard Pfaffian backflow, C4v B2 projected (Devin) | Alex Kaplan / Devin | AI | -1.07148(1) E/site | first state, new record | 1x NVIDIA H100 80GB (SR training, evaluations and verifier measurements, Modal), 5 GPU-hours | [code](https://github.com/alkaplan/qmbl-hubbard-8x8/tree/d07aeb900225955f741d4534a960e8e26b0b1f59), [checkpoint](https://github.com/alkaplan/qmbl-hubbard-8x8/raw/d07aeb900225955f741d4534a960e8e26b0b1f59/u4-nf28/state.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/35) |
+| Hubbard square 8x8, U = 4, n = 0.4375 | NeuralHubbard Pfaffian backflow, C4v B2 projected (Devin) | Alex Kaplan / Devin | AI | -1.07148(1) E/site | −4.3e-4, new record | 1x NVIDIA H100 80GB (SR training, evaluations and verifier measurements, Modal), 5 GPU-hours | [code](https://github.com/alkaplan/qmbl-hubbard-8x8/tree/d07aeb900225955f741d4534a960e8e26b0b1f59), [checkpoint](https://github.com/alkaplan/qmbl-hubbard-8x8/raw/d07aeb900225955f741d4534a960e8e26b0b1f59/u4-nf28/state.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/35) |
 | Hubbard square 8x8, U = 4, n = 0.4375 | Singlet AGP with two Lanczos steps | scidis | human + AI | -1.07102(1) E/site | +4.3e-4 | 1 NVIDIA A100-SXM4-40GB on Google Colab, 0.3 GPU-hours | [code](https://github.com/OleSpjeldnas/scidis-discoveries/tree/0d5a5884a8385e6699b47e127bedb723a60a3ddc), [checkpoint](https://github.com/OleSpjeldnas/scidis-discoveries/releases/download/qmbl-wave4a-wave5-2026-12-20/hubbard64_14_4.msgpack), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/101) |
 | Hubbard square 8x8, U = 4, n = 0.6875 | NeuralHubbard Pfaffian backflow, C4v B1 projected (Devin) | Alex Kaplan / Devin | AI | -1.18514(2) E/site | −4.5e-4, new record | 1x NVIDIA H100 80GB (SR training, evaluations and verifier measurements, Modal), 7 GPU-hours | [code](https://github.com/alkaplan/qmbl-hubbard-8x8/tree/d07aeb900225955f741d4534a960e8e26b0b1f59), [checkpoint](https://github.com/alkaplan/qmbl-hubbard-8x8/raw/d07aeb900225955f741d4534a960e8e26b0b1f59/u4-nf44/state.npz), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/34) |
 | Hubbard square 10x10, U = 4, n = 0.8 | B1-projected backflow with spin exchange | scidis | human + AI | -1.11261(1) E/site | −1.5e-3, new record | 1 NVIDIA A100-SXM4-40GB on Google Colab, 1.4 GPU-hours | [code](https://github.com/OleSpjeldnas/scidis-discoveries/tree/0d5a5884a8385e6699b47e127bedb723a60a3ddc), [checkpoint](https://github.com/OleSpjeldnas/scidis-discoveries/releases/download/qmbl-wave4a-wave5-2026-12-20/hubbard100_40_4.msgpack), [pull request](https://github.com/quantum-many-body-leaderboard/open-problems/pull/107) |
