@@ -37,10 +37,13 @@ const ci = argv.indexOf("--checkpoint-file");
 const checkpointFile = ci < 0 ? null : argv.splice(ci, 2)[1];
 const vi = argv.indexOf("--verification");
 const verification = vi < 0 ? null : argv.splice(vi, 2)[1];
+const ii = argv.indexOf("--instance-file");
+const instanceFile = ii < 0 ? null : argv.splice(ii, 2)[1];
 const [dir, combined, pr] = argv;
 if (!dir || !combined) {
   console.error("usage: node maintainer/publish.mjs <entry folder> <entry.json | none> [pull request URL] [--licence <SPDX id>]" +
-    " [--checkpoint-file <the checkpoint remeasure.sh downloaded>] [--verification \"spot check\"]");
+    " [--checkpoint-file <the checkpoint remeasure.sh downloaded>] [--verification \"spot check\"]" +
+    " [--instance-file <QMBL data/<model>/<instance>.json, with none>]");
   process.exit(2);
 }
 const rel = path.relative("submissions", path.resolve(dir)).split(path.sep);
@@ -50,10 +53,28 @@ if (rel.length !== 3 || rel[0].startsWith("..")) {
 }
 const meta = parseYaml(fs.readFileSync(path.join(dir, "metadata.yaml"), "utf8"));
 // "none" (2026-12-23): an entry of a submitter whose spot check passed, not measured itself. It is listed verified,
-// with no re-measurement, target or record at measurement (the page compares it with the live target).
+// with no re-measurement; its target, gap and record mark come from the submitted energy against the live target of
+// the QMBL instance file, by the verifier's rule (qrec_verify/instance.py target(): the exact ground-state energy where
+// one exists, else the lowest unflagged variational energy), as op_verify.py combine does for a measured entry.
 const unmeasured = combined === "none";
-if (unmeasured && verification == null) { console.error("an entry without a measurement needs --verification"); process.exit(2); }
-const v = unmeasured ? { instance_id: `${rel[0]}/${rel[1]}`, verified: true, measurements: [] } : JSON.parse(fs.readFileSync(combined, "utf8"));
+if (unmeasured && (verification == null || instanceFile == null)) {
+  console.error("an entry without a measurement needs --verification and --instance-file"); process.exit(2);
+}
+const SPIN = new Set(["Heisenberg", "J1J2", "TFIsing", "ShastrySutherland"]);
+const divisor = i => i.model === "TFIsing" ? i.n_sites : SPIN.has(i.model) ? 4 * i.n_sites : i.model === "Impurity" ? 1 : i.n_sites;
+function liveTarget(i) {
+  const ok = r => !r.defect;
+  const exact = i.rows.filter(r => ok(r) && r.bound_type === "exact" && !r.sector).sort((a, b) => (a.sigma ?? 0) - (b.sigma ?? 0) || a.energy - b.energy)[0];
+  const t = exact ?? i.rows.filter(r => ok(r) && r.bound_type === "variational").sort((a, b) => a.energy - b.energy)[0];
+  if (!t) return null;
+  const d = divisor(i);
+  return { energy_per_site: t.energy / d, sigma_per_site: t.sigma ? t.sigma / d : null, method: t.method ?? null, reference: t.reference ?? null };
+}
+const v = unmeasured ? (() => {
+  const inst = JSON.parse(fs.readFileSync(instanceFile, "utf8"));
+  if (inst.instance_id !== `${rel[0]}/${rel[1]}`) { console.error(`${instanceFile} is ${inst.instance_id}`); process.exit(2); }
+  return { instance_id: inst.instance_id, verified: true, measurements: [], target: liveTarget(inst) };
+})() : JSON.parse(fs.readFileSync(combined, "utf8"));
 const id = `${rel[0]}/${rel[1]}`;
 if (v.instance_id !== id || meta.instance !== id) {
   console.error(`instance mismatch: folder ${id}, metadata ${meta.instance}, measurement ${v.instance_id}`);
@@ -100,7 +121,7 @@ const flags = v.verified ? [] : [...(v.problems ?? ["did not verify"])];
 if (!unmeasured && E < v.energy_per_site && !(agreement <= AGREE_SIGMAS))
   flags.push(`the submitted energy ${E} lies ${agreement.toFixed(2)} combined error bars below QMBL's re-measurement ${v.energy_per_site} (at most ${AGREE_SIGMAS})`);
 const gap = t ? (E - t.energy_per_site) / Math.abs(t.energy_per_site) : null;
-const record = unmeasured ? null : !flags.length && (t ? t.energy_per_site - E > RECORD_SIGMAS * Math.hypot(S ?? 0, t.sigma_per_site ?? 0) : v.new_record);
+const record = !flags.length && (t ? t.energy_per_site - E > RECORD_SIGMAS * Math.hypot(S ?? 0, t.sigma_per_site ?? 0) : v.new_record ?? null);
 const result = {
   entry: `submissions/${rel.join("/")}`,
   instance_id: id,
