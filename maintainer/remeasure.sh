@@ -141,8 +141,10 @@ for s in "${seeds[@]}"; do
         if [[ ! -s $pf ]]; then
           (( el > ${WATCHDOG_FIRST:-7200} )) && why="no sample after $(( el / 60 )) min"
         else
-          read -r done budget secs < "$pf"
-          if (( done > 0 )); then   # time to the first block, then the budget at the rate so far
+          done=; budget=; secs=; read -r done budget secs < "$pf" || true
+          # a line that is not three numbers is skipped (the verifier renames a full file into place, but be safe)
+          if [[ $done =~ ^[0-9]+$ && $budget =~ ^[0-9]+$ && $secs =~ ^[0-9]+(\.[0-9]*)?$ ]] && (( done > 0 )); then
+            # time to the first block, then the budget at the rate so far
             est=$(( el - ${secs%.*} + budget * ${secs%.*} / done ))
             (( est > ${WATCHDOG_MAX:-172800} )) && why="$done of $budget samples after $(( el / 60 )) min: about $(( est / 3600 )) h for the budget"
           fi
