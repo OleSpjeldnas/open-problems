@@ -28,6 +28,11 @@
 # SECOND_TO=<score json of an earlier measurement> runs one measurement with the verifier's second sampler and
 # local-energy code (op_verify.py score --second, v1.12) and combines it with that one: the second measurement
 # that an energy below a projected or extrapolated reference needs before any public claim.
+# Watchdog (2026-12-23): with a verifier that has `score --progress` (v1.14.3), each measurement writes how far it has
+# come; it is stopped when no sample is recorded after WATCHDOG_FIRST seconds (default 2 h), or when the samples so far
+# project more than WATCHDOG_MAX seconds (default 48 h) for the whole budget. The entry then could not be measured:
+# $work/could_not_measure.txt says why, no entry.json is written and the script exits 4. Not a failed check.
+# Exact MPS contractions (mps-score) record no samples and are not watched.
 set -euo pipefail
 entry=$1; inst=$2; work=$3; hours=${4:-4}
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -124,7 +129,35 @@ for s in "${seeds[@]}"; do
     [[ -n $kernel ]] && args+=(--kernel "$kernel")
     [[ -n ${CHUNK_SIZE:-} ]] && args+=(--chunk-size "$CHUNK_SIZE")
     [[ -n ${SECOND_TO:-} ]] && args+=(--second)
-    runit "$py" "$verifier/op_verify.py" score "${args[@]}" --seed "$s" --out "$work/score_$s.json" || true
+    if grep -q -- '"--progress"' "$verifier/op_verify.py"; then
+      pf=$work/progress_$s.txt; rm -f "$pf"
+      # its own process group, so that a stop reaches the jail and everything in it
+      setsid "${jail[@]}" bash -c 'cd "$1" && shift && "$@"' _ "$codedir" \
+        "$py" "$verifier/op_verify.py" score "${args[@]}" --seed "$s" --out "$work/score_$s.json" --progress "$pf" &
+      pid=$!; t0=$(date +%s); why=
+      while kill -0 "$pid" 2>/dev/null; do
+        sleep "${WATCHDOG_POLL:-60}"; kill -0 "$pid" 2>/dev/null || break
+        el=$(( $(date +%s) - t0 ))
+        if [[ ! -s $pf ]]; then
+          (( el > ${WATCHDOG_FIRST:-7200} )) && why="no sample after $(( el / 60 )) min"
+        else
+          read -r done budget secs < "$pf"
+          if (( done > 0 )); then   # time to the first block, then the budget at the rate so far
+            est=$(( el - ${secs%.*} + budget * ${secs%.*} / done ))
+            (( est > ${WATCHDOG_MAX:-172800} )) && why="$done of $budget samples after $(( el / 60 )) min: about $(( est / 3600 )) h for the budget"
+          fi
+        fi
+        [[ -n $why ]] && { kill -TERM -- "-$pid" 2>/dev/null || true; sleep 10; kill -KILL -- "-$pid" 2>/dev/null || true; break; }
+      done
+      wait "$pid" 2>/dev/null || true
+      if [[ -n $why ]]; then
+        echo "seed $s: could not be measured: $why (watchdog, maintainer/remeasure.sh)" | tee -a "$work/could_not_measure.txt" >&2
+        rm -f "$work/score_$s.json"    # a stopped measurement leaves no score
+        exit 4
+      fi
+    else
+      runit "$py" "$verifier/op_verify.py" score "${args[@]}" --seed "$s" --out "$work/score_$s.json" || true
+    fi
   fi
 done
 if [[ -n ${SECOND_TO:-} ]]; then pair=("$SECOND_TO" "$work/score_${seeds[0]}.json"); else pair=("$work/score_${seeds[0]}.json" "$work/score_${seeds[1]}.json"); fi
