@@ -22,7 +22,9 @@
 # VERIFIER_PY is the verifier environment's python (default: python on PATH). CHUNK_SIZE is passed as
 # --chunk-size: NetKet evaluates the local energies in chunks of that many samples, which bounds GPU memory
 # and leaves the energy unchanged (the 8 x 8 GCNN of 2026-12 needs about 1024 on a 40 GB card). SANDBOX=0 runs without
-# the jail (only for code the maintainers trust).
+# the jail (only for code the maintainers trust). XLA_PYTHON_CLIENT_PREALLOCATE and XLA_PYTHON_CLIENT_MEM_FRACTION
+# reach the jail when set: a `python` state runs JAX in a second process next to the verifier's, and with JAX's
+# default preallocation of 75 % of the card the two do not fit (2026-12-21).
 # SECOND_TO=<score json of an earlier measurement> runs one measurement with the verifier's second sampler and
 # local-energy code (op_verify.py score --second, v1.12) and combines it with that one: the second measurement
 # that an energy below a projected or extrapolated reference needs before any public claim.
@@ -78,14 +80,19 @@ kernel=$(field state.kernel); code_url=$(field state.code_url); adapter=$(field 
 ckpt_url=$(field state.checkpoint_url); sha=$(field state.checkpoint_sha256)
 mkdir -p "$work"
 work=$(cd "$work" && pwd)
-# code_url is https://github.com/<owner>/<repo>/tree/<commit>
-if [[ $code_url =~ ^https://github\.com/([^/]+)/([^/]+)/tree/([0-9a-f]{7,40})$ ]]; then
+# code_url is https://github.com/<owner>/<repo>/tree/<commit>[/<folder>] (the folder, 2026-12-21: entry_point
+# and build are relative to it, and the measurements start there)
+if [[ $code_url =~ ^https://github\.com/([^/]+)/([^/]+)/tree/([0-9a-f]{7,40})(/(.+))?$ ]]; then
   repo="https://github.com/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}.git"; commit=${BASH_REMATCH[3]}
+  sub=${BASH_REMATCH[5]%/}
+  [[ /$sub/ == */../* ]] && { echo "code_url folder must not contain ..: $code_url" >&2; exit 2; }
   [[ -d $work/code/.git ]] || git clone --quiet "$repo" "$work/code"
   git -C "$work/code" checkout --quiet "$commit"
-  [[ -n $adapter ]] && cp "$entry/$adapter" "$work/code/$adapter"
+  codedir=$work/code${sub:+/$sub}
+  [[ -d $codedir ]] || { echo "no folder $sub at $commit" >&2; exit 2; }
+  [[ -n $adapter ]] && cp "$entry/$adapter" "$codedir/$adapter"
 else
-  echo "code_url must be https://github.com/<owner>/<repo>/tree/<commit>: $code_url" >&2; exit 2
+  echo "code_url must be https://github.com/<owner>/<repo>/tree/<commit>[/<folder>]: $code_url" >&2; exit 2
 fi
 # The checkpoint keeps its file name: some loaders read the format from the extension (.npz, .msgpack).
 params=()
@@ -106,7 +113,7 @@ if [[ ${SANDBOX:-1} == 1 ]]; then
 else
   jail=()
 fi
-runit() { "${jail[@]}" bash -c 'cd "$1" && shift && "$@"' _ "$work/code" "$@"; }
+runit() { "${jail[@]}" bash -c 'cd "$1" && shift && "$@"' _ "$codedir" "$@"; }
 [[ -n $build ]] && runit bash -c "$build"
 for s in "${seeds[@]}"; do
   if [[ $framework == mps ]]; then
